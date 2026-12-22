@@ -84,6 +84,20 @@ button:hover {box-shadow:0 0 20px #70d48b38;}
 @keyframes logo-in {from {opacity:0; transform:scale(.8);} to {opacity:1; transform:scale(1);}}
 @keyframes word-in {from {opacity:0; transform:translateY(12px); filter:blur(5px);} to {opacity:1; transform:none; filter:blur(0);}}
 @keyframes intro-out {to {opacity:0; visibility:hidden;}}
+
+/* Keep Streamlit's nested upload and alert surfaces consistent with the theme. */
+[data-testid="stFileChip"] {background:#214333 !important; color:#e6f3eb !important; border:1px solid #4b755b !important; border-radius:12px !important;}
+[data-testid="stFileChip"] * {color:#e6f3eb !important;}
+[data-testid="stFileChip"] [data-testid="stBaseButton-minimal"] {background:transparent !important; border:0 !important; color:#c1e7cc !important;}
+[data-testid="stAlert"] [data-testid="stAlertContainer"],
+[data-testid="stAlert"] [data-testid="stAlertContentInfo"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {background:transparent !important; color:#d5eadd !important;}
+[data-testid="stAlert"] p, [data-testid="stAlert"] svg {color:#d5eadd !important;}
+.photo-tip {display:flex; gap:12px; align-items:flex-start; padding:15px; border:1px solid #345b45;
+ border-radius:14px; background:linear-gradient(120deg,#19382a,#14291f); color:#c4d9ca; font-size:14px; line-height:1.5;}
+.photo-tip .tip-icon {color:#b0ed9d; font-weight:800; border:1px solid #558064; border-radius:50%;
+ width:22px; height:22px; display:grid; place-items:center; flex:none; font-size:13px;}
+.photo-tip b {display:block; color:#e6f3eb; margin-bottom:2px;}
 @media(max-width:850px) {[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {flex-direction:column !important; gap:1rem !important;} [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {width:100% !important; flex:1 1 100% !important;}}
 @media(max-width:650px) {.steps {grid-template-columns:1fr;} .hero {padding:24px;} .hero .leaf-art {position:static; transform:none; display:block; width:65%; max-width:220px; margin:0 auto; animation:none;} .hero .desc {max-width:100%;} .block-container {padding-left:1rem; padding-right:1rem;} .nav span {display:none;}}
 @media(prefers-reduced-motion:reduce) {.intro {display:none;} *,*::before,*::after {animation:none !important; transition:none !important;}}
@@ -162,7 +176,7 @@ with left:
             file = st.file_uploader("Leaf photo", type=["jpg", "jpeg", "png"])
         else:
             file = st.camera_input("Take a photo of one leaf")
-        st.info("For the clearest result, use one leaf in daylight against a plain background.")
+        st.markdown('''<div class="photo-tip"><span class="tip-icon">i</span><div><b>Photo tip</b>Use one leaf in daylight against a plain background.</div></div>''', unsafe_allow_html=True)
 
 with right:
     with st.container(border=True):
