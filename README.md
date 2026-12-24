@@ -18,10 +18,6 @@ Put `efficientnet.pt` next to `app.py`, then:
     pip install -r requirements.txt
     streamlit run app.py
 
-## 3. Deploy
-Push this folder (with `efficientnet.pt`) to GitHub, then create an app on
-share.streamlit.io with `app.py` as the main file.
-
 ## Method
 - Stratified 70/15/15 split, seed 42; augmentation on training images only.
 - Baseline 4-block CNN, then EfficientNet-B0: 3 epochs head only, 7 fine-tuning.
