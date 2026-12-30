@@ -1,0 +1,37 @@
+{
+  "test_images": 8146,
+  "total_images": 54305,
+  "accuracy": 0.9947213356248465,
+  "macro_precision": 0.9940644523072556,
+  "macro_recall": 0.9926975320351842,
+  "macro_f1": 0.9933501612113291,
+  "errors": 43,
+  "latency_ms": 25.075343349999457,
+  "top_confusions": [
+    [
+      6,
+      "Tomato___Target_Spot",
+      "Tomato___Spider_mites Two-spotted_spider_mite"
+    ],
+    [
+      5,
+      "Corn_(maize)___Northern_Leaf_Blight",
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+    ],
+    [
+      4,
+      "Tomato___Late_blight",
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+    ],
+    [
+      4,
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "Corn_(maize)___Northern_Leaf_Blight"
+    ],
+    [
+      2,
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "Tomato___Spider_mites Two-spotted_spider_mite"
+    ]
+  ]
+}
