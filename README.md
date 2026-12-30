@@ -1,47 +1,25 @@
-# LeafLens: automated plant disease detection
+# LeafLens
 
-LeafLens is a deep learning web app that detects plant diseases from a leaf photo. Built with PyTorch and Streamlit, it uses an EfficientNet-B0 model to classify 38 healthy and diseased leaf classes, reaching 99.47% accuracy on PlantVillage test images. It shows a confidence score, a Grad-CAM heatmap and a suggested action for the detected disease.
+**Live app:** https://leaf-lens-ai.streamlit.app/
 
-## Results (EfficientNet-B0, 8,146 test images)
-| Accuracy | Macro precision | Macro recall | Macro F1 |
-|---|---|---|---|
-| 99.47% | 99.41% | 99.27% | 99.34% |
+## How it was trained
+- **Dataset:** PlantVillage Dataset, from `https://www.kaggle.com/datasets/emmarex/plantdisease` on Kaggle.
+- **Split:** 70% training, 15% validation, 15% testing, stratified by class (seed 42).
+- **Preprocessing:** images resized to 224 x 224 and normalized.
+- **Augmentation:** random crop and zoom, flips, rotation and colour changes, on training images only.
+- **Model:** EfficientNet-B0 pretrained on ImageNet. The final layer was trained for 3 epochs, then the whole network was fine-tuned for 7 epochs.
+- **Model selection:** the epoch with the best validation macro F1 was saved.
+- **Test results:** 99.47% accuracy and 99.34% macro F1 on 8,146 images.
 
-Full outputs are in `results/`; the write-up is `Project_Report.docx`.
-
-## Run the app
-    pip install -r requirements.txt
-    streamlit run app.py
-
-## Deploy (Streamlit Community Cloud)
-1. Push this folder to a GitHub repository, including `efficientnet.pt` (about 17 MB).
-2. Sign in at share.streamlit.io with GitHub and create an app.
-3. Choose the repository and branch, set the main file to `app.py`, and deploy.
-4. Add the live link here: **Live app:** _not deployed yet_
-
-## Train (Kaggle GPU)
-1. Create a notebook and add the dataset `abdallahalidev/plantvillage-dataset`.
-2. Set Accelerator to GPU and turn Internet on (for pretrained weights).
-3. Upload `common.py` and `train.py` as a dataset, then run:
-
-       !cp /kaggle/input/**/common.py /kaggle/input/**/train.py .
-       !python train.py --arch baseline
-       !python train.py
-
-## Evaluate a saved model
-    python evaluate.py --data path/to/color --model efficientnet.pt
-    python evaluate.py --data path/to/color --model baseline.pt
-
-## Method
-- Resize to 224x224; scale to 0-1, then normalize with ImageNet mean and standard deviation.
-- Augmentation on training images only: random zoom/crop, flips, rotation, colour and brightness jitter.
-- Stratified 70/15/15 split, seed 42.
-- Baseline 4-block CNN, then EfficientNet-B0: 3 epochs head only, 7 fine-tuning.
-- Best epoch chosen by validation macro F1.
+## Uses
+- Farmers and gardeners can do a quick first check of a leaf.
+- Students can learn how AI supports agriculture.
+- Developers can use it as a starting point for crop health tools.
 
 ## Limitations
-- PlantVillage photos have plain backgrounds, so accuracy on field photos will be lower.
-- A random split may put photos of the same leaf in both train and test.
-- Some heatmaps highlight the background, so the model may rely partly on it.
-- There is no "not a leaf" class: unrelated photos still receive a plant label.
-- Advice is general guidance, not a prescription.
+- It only recognizes the plants and diseases in its 38 classes.
+- Training photos have plain backgrounds, so accuracy on field photos will likely be lower.
+- Photos of the same leaf may be in both training and testing, which can raise the test score.
+- It cannot tell that a photo is not a leaf.
+- Some heatmaps highlight the background, so the model may partly rely on it.
+- The advice is general guidance. Confirm with an agriculture expert before spraying.
