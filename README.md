@@ -1,6 +1,6 @@
 # LeafLens: automated plant disease detection
 
-Upload or photograph a leaf to get the likely disease (38 classes), a confidence score, a Grad-CAM heatmap and a suggested action.
+LeafLens is a deep learning web app that detects plant diseases from a leaf photo. Built with PyTorch and Streamlit, it uses an EfficientNet-B0 model to classify 38 healthy and diseased leaf classes, reaching 99.47% accuracy on PlantVillage test images. It shows a confidence score, a Grad-CAM heatmap and a suggested action for the detected disease.
 
 ## Results (EfficientNet-B0, 8,146 test images)
 | Accuracy | Macro precision | Macro recall | Macro F1 |
